@@ -2,44 +2,44 @@
 
 external cheat for rust · build 4.2.0 · x64
 
-внешний чит: отдельный процесс, читает память игры через драйвер, рисует поверх игры своим окном. с исходниками, но собрать не обещаю.
+external cheat: separate process, reads game memory through a driver, draws its own overlay over the game. sources included, can't promise it compiles.
 
-## фичи
+## features
 
-- esp — игроки, ящики, аирдроп, ресурсы, дистанция
-- aimbot — fov 4.5, smooth 5, рандом кость, магнит в голову
-- no recoil — отдача 0
-- no sway — убирает качание прицела
-- spider — ходьба по стенам
-- instant craft — мгновенный крафт
-- fast loot — ускоренный сбор
-- авто-разряд — при стрельбе
+- esp — players, crates, airdrops, resources, distance
+- aimbot — fov 4.5, smooth 5, random bone, head magnet
+- no recoil — zero recoil
+- no sway — removes aim sway
+- spider — walk on walls
+- instant craft — instant crafting
+- fast loot — faster looting
+- auto discharge — on shot
 
-## запуск
+## launch
 
-1. закинуть `bin/x64` в папку с rust
-2. запустить rust, дождаться загрузки в мир
-3. запустить `AetherCore.dll` инжектором или прокси `version.dll` + `winmm.dll`
-4. ins — меню, f1 — esp, f2 — aim
+1. drop `bin/x64` into the rust folder
+2. launch rust, wait until you spawn in
+3. run `AetherCore.dll` with an injector, or use proxy `version.dll` + `winmm.dll`
+4. ins — menu, f1 — esp, f2 — aim
 
-## структура
+## structure
 
 ```
-src/main.c            entry, инициализация
-src/features/esp.c    отрисовка сущностей
-src/features/aim.c    наведение, рекоил
-src/features/world.c  крафт, лут, спайдер
-src/mem/mem.c         чтение памяти, драйвер
-src/ui/overlay.c      окно оверлея
-src/ui/menu.c         меню
-src/offsets.h         оффсеты
-bin/x64               сборка, прокси dll
-cfg/default.cfg       конфиг
+src/main.c            entry, init
+src/features/esp.c    entity drawing
+src/features/aim.c    aiming, recoil
+src/features/world.c  craft, loot, spider
+src/mem/mem.c         memory reading, driver
+src/ui/overlay.c      overlay window
+src/ui/menu.c         menu
+src/offsets.h         offsets
+bin/x64               build, proxy dlls
+cfg/default.cfg       config
 ```
 
-## оффсеты (build 1287.2)
+## offsets (build 1287.2)
 
-| что | адрес |
+| what | address |
 | --- | --- |
 | entity list | 0x2D8C450 |
 | local player | 0x2C7F1E0 |
@@ -47,35 +47,35 @@ cfg/default.cfg       конфиг
 | world time | 0x2CB2040 |
 | crates | 0x2D8D448 |
 
-после вайпа оффсеты двигают, обновление в тг канале.
+offsets shift after a wipe, updates in the tg channel.
 
-## горячие клавиши
+## hotkeys
 
-| клавиша | действие |
+| key | action |
 | --- | --- |
-| ins | меню |
+| ins | menu |
 | f1 | esp |
 | f2 | aimbot |
 | f3 | spider |
-| f4 | релоад конфига |
-| end | закрыть |
+| f4 | reload config |
+| end | close |
 
 ## faq
 
-**не находит процесс** — запусти rust до конца и перезапусти aether от админа.
+**process not found** — fully launch rust and restart aether as admin.
 
-**esp есть, аим нет** — включи f2 и проверь fov в меню, по умолчанию 4.5.
+**esp works, aim doesn't** — press f2 and check fov in the menu, default is 4.5.
 
-**лаги** — выключи esp на ящики и лут в меню, их много.
+**lags** — disable crate and loot esp in the menu, there are many of them.
 
-**после патча ничего не работает** — оффсеты старые, жди обновление или правь руками.
+**nothing works after a patch** — offsets are outdated, wait for an update or edit them manually.
 
 ## changelog
 
-**4.2.0** — spider, fast loot фикс, рекоил починен
-**4.1.2** — краши от кратов, меню обновлено
-**4.1.0** — external переписан, драйвер новый
+**4.2.0** — spider, fast loot fix, recoil fixed
+**4.1.2** — crate crashes, menu rework
+**4.1.0** — external rewritten, new driver
 
-## дисклеймер
+## disclaimer
 
-код тестовый, местами заглушки. для показа. бан возможен, всё на свой страх.
+test code, partially stubs. for show. bans possible, use at your own risk.
